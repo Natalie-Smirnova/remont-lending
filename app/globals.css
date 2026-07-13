@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* ── Дизайн-токены: тёплая нейтральная база + акцент терракота/глина ── */
+@theme {
+  /* Нейтрали (песок) */
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f4efe7;
+  --color-sand-200: #eae2d6;
+  --color-sand-300: #d9cebd;
+
+  /* Акцент (глина/терракота) */
+  --color-clay-50: #fbeee7;
+  --color-clay-100: #f6ddcf;
+  --color-clay-400: #cf7551;
+  --color-clay-500: #b85c38;
+  --color-clay-600: #9c4a2a;
+  --color-clay-700: #7d3a21;
+
+  /* Текст */
+  --color-ink: #2a2320;
+  --color-ink-muted: #6b615a;
+
+  /* Шрифты (переменные подключаются в layout через next/font) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Скругления и тени */
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-sand-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-clay-100);
+    color: var(--color-clay-700);
+  }
+}
+
+/* Тонкая утилита: аккуратное появление секций */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
