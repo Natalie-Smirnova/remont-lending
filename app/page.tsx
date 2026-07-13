@@ -1,12 +1,31 @@
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { Advantages } from "@/components/sections/Advantages";
+import { Services } from "@/components/sections/Services";
+import { Process } from "@/components/sections/Process";
+import { Portfolio } from "@/components/sections/Portfolio";
+import { Pricing } from "@/components/sections/Pricing";
+import { Reviews } from "@/components/sections/Reviews";
+import { Faq } from "@/components/sections/Faq";
+import { ContactForm } from "@/components/sections/ContactForm";
+
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-24 text-center">
-      <h1 className="font-display text-4xl font-bold text-ink">
-        РемонтДом — скелет проекта
-      </h1>
-      <p className="mt-4 text-ink-muted">
-        Заглушка. Секции лендинга и AI-виджет добавляются далее по плану.
-      </p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Advantages />
+        <Services />
+        <Process />
+        <Portfolio />
+        <Pricing />
+        <Reviews />
+        <Faq />
+        <ContactForm />
+      </main>
+      <Footer />
+    </>
   );
 }
