@@ -1,20 +1,22 @@
 "use client";
 
+import { MessageSquareText, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ChatMessage, TypingIndicator } from "./ChatMessage";
 import { LeadCard } from "./LeadCard";
+import { ESTIMATOR_OPEN_EVENT } from "@/lib/estimator";
 import type { ChatMessage as ChatMessageType, Lead } from "@/lib/types";
 
 const GREETING: ChatMessageType = {
   role: "assistant",
   content:
-    "Здравствуйте! Я ассистент РемонтДом 👋 Подскажу по услугам, срокам и примерной стоимости, помогу записаться на бесплатный замер. Расскажите, что за квартира и что хотите сделать?",
+    "Здравствуйте. Я Сметчик — помогу определить предварительный диапазон стоимости работ. Для начала выберите состояние объекта или опишите квартиру своими словами.",
 };
 
 const SUGGESTIONS = [
-  "Сколько стоит ремонт под ключ?",
-  "Делаете ремонт в новостройке?",
-  "За сколько сделаете двушку?",
+  "Оценить новостройку в бетоне",
+  "Посчитать ремонт White Box",
+  "Оценить вторичку с демонтажем",
 ];
 
 export function ChatWidget() {
@@ -23,10 +25,33 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [lead, setLead] = useState<Lead | null>(null);
-
   const scrollRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  // Автоскролл к последнему сообщению.
+  useEffect(() => {
+    const handleOpen = () => setOpen(true);
+    window.addEventListener(ESTIMATOR_OPEN_EVENT, handleOpen);
+    return () => window.removeEventListener(ESTIMATOR_OPEN_EVENT, handleOpen);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [open]);
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading, lead, open]);
@@ -47,17 +72,17 @@ export function ChatWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
-      const data: { reply: string; lead?: Lead } = await res.json();
+      const data: { reply?: string; lead?: Lead } = await res.json();
+      if (!res.ok || !data.reply) throw new Error("Estimator request failed");
 
-      setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      setMessages((previous) => [...previous, { role: "assistant", content: data.reply! }]);
       if (data.lead) setLead(data.lead);
     } catch {
-      setMessages((prev) => [
-        ...prev,
+      setMessages((previous) => [
+        ...previous,
         {
           role: "assistant",
-          content:
-            "Не получилось связаться с сервером. Проверьте соединение и попробуйте ещё раз.",
+          content: "Не получилось получить оценку. Попробуйте ещё раз или напишите позже — ваши данные не были отправлены.",
         },
       ]);
     } finally {
@@ -74,88 +99,86 @@ export function ChatWidget() {
 
   return (
     <>
-      {/* Плавающая кнопка */}
       {!open && (
         <button
+          type="button"
           onClick={() => setOpen(true)}
-          aria-label="Открыть чат с ассистентом"
-          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-clay-500 text-white shadow-lg shadow-clay-500/30 transition-transform hover:scale-105 hover:bg-clay-600"
+          aria-label="Открыть Сметчик"
+          className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-[4px] border border-cobalt-dark bg-cobalt text-white shadow-[0_12px_40px_rgba(20,84,216,0.28)] transition-colors hover:bg-cobalt-dark sm:bottom-6 sm:right-6"
         >
-          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.9-.9L3 21l1.9-5.6A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z" />
-          </svg>
+          <MessageSquareText size={23} aria-hidden="true" />
         </button>
       )}
 
-      {/* Панель чата */}
       {open && (
-        <div className="fixed bottom-0 right-0 z-50 flex h-[85vh] w-full flex-col overflow-hidden border border-sand-200 bg-white shadow-2xl sm:bottom-6 sm:right-6 sm:h-[600px] sm:w-[400px] sm:rounded-3xl">
-          {/* Шапка */}
-          <div className="flex items-center justify-between bg-clay-500 px-4 py-3 text-white">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="estimator-title"
+          className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:w-[420px] sm:border sm:border-line"
+        >
+          <div className="flex items-start justify-between border-b border-cobalt-dark bg-cobalt px-5 py-4 text-white">
             <div>
-              <p className="font-display font-bold">Ассистент РемонтДом</p>
-              <p className="text-xs text-white/80">Обычно отвечает сразу</p>
+              <h2 id="estimator-title" className="text-lg font-semibold">Сметчик</h2>
+              <p className="mt-1 text-xs text-white/75">Предварительный диапазон, не смета</p>
             </div>
             <button
+              ref={closeRef}
+              type="button"
               onClick={() => setOpen(false)}
-              aria-label="Свернуть чат"
-              className="grid h-8 w-8 place-items-center rounded-full transition-colors hover:bg-white/15"
+              aria-label="Закрыть Сметчик"
+              className="grid h-11 w-11 place-items-center border border-white/35 text-white transition-colors hover:bg-white/10"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Лента сообщений */}
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
-            {messages.map((message, i) => (
-              <ChatMessage key={i} message={message} />
+          <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-paper p-4 sm:p-5">
+            {messages.map((message, index) => (
+              <ChatMessage key={`${message.role}-${index}`} message={message} />
             ))}
-
             {loading && <TypingIndicator />}
             {lead && <LeadCard lead={lead} />}
 
-            {/* Стартовые подсказки (пока идёт только приветствие) */}
             {messages.length === 1 && !loading && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {SUGGESTIONS.map((s) => (
+              <div className="grid gap-2 pt-1">
+                {SUGGESTIONS.map((suggestion) => (
                   <button
-                    key={s}
-                    onClick={() => send(s)}
-                    className="rounded-full border border-sand-300 px-3 py-1.5 text-xs text-ink-muted transition-colors hover:border-clay-400 hover:text-clay-600"
+                    type="button"
+                    key={suggestion}
+                    onClick={() => send(suggestion)}
+                    className="min-h-11 border border-line bg-white px-3 py-2 text-left text-xs leading-relaxed text-ink transition-colors hover:border-cobalt hover:text-cobalt"
                   >
-                    {s}
+                    {suggestion}
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Поле ввода */}
-          <div className="border-t border-sand-200 p-3">
+          <div className="border-t border-line bg-white p-3 sm:p-4">
             <div className="flex items-end gap-2">
               <textarea
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder="Напишите сообщение…"
-                className="max-h-28 flex-1 resize-none rounded-xl border border-sand-300 bg-sand-50 px-3 py-2.5 text-sm text-ink outline-none placeholder:text-ink-muted/60 focus:border-clay-400 focus:ring-2 focus:ring-clay-400/30"
+                aria-label="Сообщение Сметчику"
+                placeholder="Например: новостройка, 72 м²…"
+                className="max-h-28 min-h-11 flex-1 resize-none border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20"
               />
               <button
+                type="button"
                 onClick={() => send(input)}
                 disabled={loading || !input.trim()}
-                aria-label="Отправить"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-clay-500 text-white transition-colors hover:bg-clay-600 disabled:opacity-50"
+                aria-label="Отправить сообщение"
+                className="grid h-11 w-11 shrink-0 place-items-center bg-cobalt text-white transition-colors hover:bg-cobalt-dark disabled:opacity-40"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
-                </svg>
+                <Send size={18} aria-hidden="true" />
               </button>
             </div>
-            <p className="mt-1.5 text-center text-[11px] text-ink-muted">
-              Демо-ассистент на базе ИИ. Ответы предварительные.
+            <p className="mt-2 text-center text-[10px] leading-relaxed text-muted">
+              Демо на базе AI. Расчёт предварительный; данные не сохраняются в CRM.
             </p>
           </div>
         </div>

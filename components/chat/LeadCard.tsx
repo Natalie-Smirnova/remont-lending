@@ -1,17 +1,17 @@
+import { Check } from "lucide-react";
 import type { Lead } from "@/lib/types";
 
 const fieldLabels: { key: keyof Lead; label: string }[] = [
   { key: "name", label: "Имя" },
   { key: "phone", label: "Телефон" },
-  { key: "preferredTime", label: "Время замера" },
+  { key: "preferredTime", label: "Время" },
   { key: "objectType", label: "Объект" },
   { key: "area", label: "Площадь" },
-  { key: "repairType", label: "Тип ремонта" },
+  { key: "repairType", label: "Ремонт" },
   { key: "budget", label: "Бюджет" },
   { key: "city", label: "Город" },
 ];
 
-// Блок «заявка отправлена менеджеру» — имитация ухода лида в CRM.
 export function LeadCard({ lead }: { lead: Lead }) {
   const rows = fieldLabels.filter(({ key }) => {
     const value = lead[key];
@@ -19,30 +19,20 @@ export function LeadCard({ lead }: { lead: Lead }) {
   });
 
   return (
-    <div className="rounded-2xl border border-clay-100 bg-clay-50 p-4">
-      <div className="flex items-center gap-2">
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-clay-500 text-white">
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-            <path d="m5 12 5 5L20 7" />
-          </svg>
-        </span>
-        <p className="font-display font-bold text-ink">Заявка отправлена менеджеру</p>
+    <div className="border border-cobalt bg-white p-4">
+      <div className="flex items-center gap-2 text-cobalt">
+        <Check size={18} aria-hidden="true" />
+        <p className="font-semibold">Контакт собран</p>
       </div>
-
-      <dl className="mt-3 space-y-1.5 text-sm">
+      <dl className="mt-4 space-y-2 text-sm">
         {rows.map(({ key, label }) => (
-          <div key={key} className="flex gap-2">
-            <dt className="min-w-24 text-ink-muted">{label}:</dt>
-            <dd className="font-medium text-ink">
-              {key === "area" ? `${lead[key]} м²` : String(lead[key])}
-            </dd>
+          <div key={key} className="grid grid-cols-[88px_1fr] gap-2 border-t border-line pt-2">
+            <dt className="text-muted">{label}</dt>
+            <dd className="font-medium text-ink">{key === "area" ? `${lead[key]} м²` : String(lead[key])}</dd>
           </div>
         ))}
       </dl>
-
-      <p className="mt-3 text-xs text-ink-muted">
-        Демо: заявка не уходит в реальную CRM. Данные также выведены в консоль сервера.
-      </p>
+      <p className="mt-4 text-xs leading-relaxed text-muted">Демо: данные показаны в интерфейсе и не передаются в реальную CRM.</p>
     </div>
   );
 }
