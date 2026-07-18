@@ -1,61 +1,65 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { company } from "@/lib/content";
+import { EstimatorButton } from "@/components/ui/EstimatorButton";
+import { projectFacts } from "@/lib/content";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-[1.05fr_0.95fr]">
-        {/* Текстовая колонка */}
-        <div>
-          <Badge>Фиксированная смета · Договор · Гарантия 3 года</Badge>
-          <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
-            Ремонт квартир{" "}
-            <span className="text-clay-500">под ключ</span> — в срок и по смете
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-muted">{company.subtitle}</p>
+    <section id="top" className="overflow-hidden border-b border-line bg-paper">
+      <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(420px,0.78fr)_minmax(600px,1.22fr)]">
+        <div className="flex flex-col justify-between px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-14 xl:px-14 xl:py-16">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-cobalt">
+              Ремонт квартир в Москве
+            </p>
+            <h1
+              aria-label="Из бетона — в готовый интерьер"
+              className="mt-7 max-w-[760px] font-display text-[clamp(3.4rem,6.4vw,7.7rem)] font-normal leading-[0.86] tracking-[-0.055em] text-ink"
+            >
+              Из бетона —<br />в готовый <span className="text-cobalt">интерьер</span>
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
+              Ремонт квартиры с поэтапной приёмкой, понятной сметой и одним
+              ответственным прорабом.
+            </p>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
+              Работы считаются отдельно от материалов. Точная смета — после обследования
+              объекта.
+            </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#contacts" size="lg">
-              Рассчитать стоимость
-            </ButtonLink>
-            <ButtonLink href="#process" size="lg" variant="outline">
-              Как мы работаем
-            </ButtonLink>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <EstimatorButton size="lg">Получить предварительный диапазон</EstimatorButton>
+              <ButtonLink href="#case" size="lg" variant="outline">
+                Посмотреть кейс 72 м²
+              </ButtonLink>
+            </div>
           </div>
 
-          <dl className="mt-10 grid max-w-md grid-cols-3 gap-6">
-            {[
-              { value: "12 лет", label: "на рынке" },
-              { value: "800+", label: "объектов сдано" },
-              { value: "3 года", label: "гарантии" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-display text-2xl font-bold text-ink">{stat.value}</dt>
-                <dd className="mt-1 text-sm text-ink-muted">{stat.label}</dd>
+          <dl className="mt-14 grid grid-cols-2 border-t border-line sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            {projectFacts.map((fact) => (
+              <div key={fact.label} className="border-b border-line py-4 pr-4 sm:border-b-0 sm:border-r sm:pl-4 sm:first:pl-0 lg:border-b lg:border-r-0 lg:pl-0 xl:border-b-0 xl:border-r xl:pl-4 xl:first:pl-0">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
+                  {fact.label}
+                </dt>
+                <dd className="mt-2 text-sm font-medium text-ink">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        {/* Визуал — с лёгкой асимметрией */}
-        <div className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl shadow-ink/10">
-            <Image
-              src={company.heroImage}
-              alt="Интерьер квартиры после ремонта под ключ"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-sand-200 bg-white/95 p-4 shadow-lg sm:block">
-            <p className="font-display text-lg font-bold text-ink">Смета зафиксирована</p>
-            <p className="text-sm text-ink-muted">Итоговая цена = цена в договоре</p>
-          </div>
-        </div>
+        <figure className="relative min-h-[720px] border-l border-line bg-[#ddd] sm:min-h-[900px] lg:min-h-0">
+          <Image
+            src="/images/hero-before-after.png"
+            alt="Одна и та же комната до и после ремонта"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 62vw"
+            className="object-cover object-center"
+          />
+          <figcaption className="absolute bottom-5 left-5 border border-white/30 bg-ink/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-white backdrop-blur-sm">
+            Один ракурс · два состояния
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

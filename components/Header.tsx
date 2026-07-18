@@ -1,49 +1,70 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { company } from "@/lib/content";
+"use client";
+
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { EstimatorButton } from "@/components/ui/EstimatorButton";
 
 const navLinks = [
-  { href: "#services", label: "Услуги" },
+  { href: "#case", label: "Кейс" },
+  { href: "#scope", label: "Что входит" },
   { href: "#process", label: "Как работаем" },
-  { href: "#pricing", label: "Цены" },
-  { href: "#reviews", label: "Отзывы" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200/70 bg-sand-50/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-clay-500 text-white">
-            Р
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-10">
+        <a href="#top" className="flex items-baseline gap-3 focus-visible:outline-2">
+          <span className="text-lg font-semibold tracking-[-0.03em] text-ink">РемонтДом</span>
+          <span className="hidden text-[9px] font-semibold uppercase tracking-[0.14em] text-muted xl:inline">
+            Демо-кейс · UX/UI + разработка + AI
           </span>
-          {company.name}
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Основная навигация">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-ink-muted transition-colors hover:text-clay-600"
-            >
+            <a key={link.href} href={link.href} className="text-sm text-muted transition-colors hover:text-ink">
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <a
-            href={`tel:${company.phone.replace(/[^\d+]/g, "")}`}
-            className="hidden text-sm font-medium text-ink lg:block"
+        <div className="flex items-center gap-2">
+          <EstimatorButton size="md" className="hidden sm:inline-flex">Сметчик</EstimatorButton>
+          <button
+            type="button"
+            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((value) => !value)}
+            className="grid h-11 w-11 place-items-center border border-line bg-white text-ink md:hidden"
           >
-            {company.phone}
-          </a>
-          <ButtonLink href="#contacts" size="md">
-            Записаться на замер
-          </ButtonLink>
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div className="border-t border-line bg-paper px-5 py-5 md:hidden">
+          <nav className="grid" aria-label="Мобильная навигация">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-line py-3 text-base text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <EstimatorButton className="mt-5 w-full" onClick={() => setMenuOpen(false)}>
+            Открыть Сметчик
+          </EstimatorButton>
+        </div>
+      )}
     </header>
   );
 }
