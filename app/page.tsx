@@ -7,6 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { PortfolioHandoff } from "@/components/sections/PortfolioHandoff";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Process />
         <Faq />
         <ContactForm />
+        <PortfolioHandoff />
       </main>
       <Footer />
       <ChatWidget />
