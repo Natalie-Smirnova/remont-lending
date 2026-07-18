@@ -50,6 +50,32 @@ export type FaqItem = {
   answer: string;
 };
 
+export type ProjectFact = {
+  label: string;
+  value: string;
+};
+
+export type EvidenceItem = {
+  title: string;
+  result: string;
+  details: string[];
+};
+
+export type ObjectScenario = {
+  id: string;
+  name: string;
+  priceFrom: string;
+  summary: string;
+  includes: string[];
+  excludes: string;
+};
+
+export type WorkflowStep = {
+  title: string;
+  result: string;
+  document: string;
+};
+
 export type IconName =
   | "estimate"
   | "contract"
