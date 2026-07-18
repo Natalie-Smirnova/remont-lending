@@ -132,9 +132,9 @@ export const workflow: WorkflowStep[] = [
 
 export const portfolioAuthor = {
   name: "Наталья Смирнова",
-  telegram: "https://t.me/smirnova_natallia",
-  telegramLabel: "Telegram · @smirnova_natallia",
-  email: "nvsmirnova.work@gmail.com",
+  telegram: "https://t.me/nsmirnova_dev",
+  telegramLabel: "Telegram · @nsmirnova_dev",
+  email: "hello@nsmirnova.dev",
   portfolio: "https://www.nsmirnova.dev/",
 };
 

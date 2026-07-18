@@ -10,7 +10,7 @@
 - AI-сметчик, который помогает определить предварительный диапазон стоимости;
 - отдельный авторский блок с реальными контактами разработчика.
 
-Контакты автора: [Telegram](https://t.me/smirnova_natallia) · [портфолио](https://www.nsmirnova.dev/) · [nvsmirnova.work@gmail.com](mailto:nvsmirnova.work@gmail.com)
+Контакты автора: [Telegram](https://t.me/nsmirnova_dev) · [портфолио](https://www.nsmirnova.dev/) · [hello@nsmirnova.dev](mailto:hello@nsmirnova.dev)
 
 ## Стек
 

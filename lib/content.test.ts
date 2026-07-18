@@ -10,7 +10,7 @@ describe("portfolio content", () => {
       "Новостройка в бетоне",
       "Вторичка с демонтажем",
     ]);
-    expect(portfolioAuthor.telegram).toBe("https://t.me/smirnova_natallia");
-    expect(portfolioAuthor.email).toBe("nvsmirnova.work@gmail.com");
+    expect(portfolioAuthor.telegram).toBe("https://t.me/nsmirnova_dev");
+    expect(portfolioAuthor.email).toBe("hello@nsmirnova.dev");
   });
 });
