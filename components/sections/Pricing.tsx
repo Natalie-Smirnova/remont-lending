@@ -1,62 +1,34 @@
 import { Section } from "@/components/ui/Section";
-import { ButtonLink } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
-import { pricing } from "@/lib/content";
+import { EstimatorButton } from "@/components/ui/EstimatorButton";
+import { objectScenarios } from "@/lib/content";
 
 export function Pricing() {
   return (
     <Section
-      id="pricing"
-      eyebrow="Цены"
-      title="Пакеты ремонта"
-      subtitle="Ориентировочная стоимость за м². Точную смету считаем после замера — это демо, цифры условные."
+      id="scope"
+      eyebrow="Что входит"
+      title="Ориентир зависит от состояния объекта"
+      subtitle="Диапазоны ниже относятся только к работам. Материалы, мебель и техника считаются отдельно."
     >
-      <div className="grid items-start gap-6 lg:grid-cols-3">
-        {pricing.map((pkg) => (
-          <div
-            key={pkg.id}
-            className={`flex h-full flex-col rounded-2xl border p-7 ${
-              pkg.highlighted
-                ? "border-clay-500 bg-white shadow-xl shadow-clay-500/10 lg:-mt-4 lg:pb-11"
-                : "border-sand-200 bg-white"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-xl font-bold text-ink">{pkg.name}</h3>
-              {pkg.highlighted && <Badge>Популярный</Badge>}
-            </div>
-            <p className="mt-1 text-sm text-ink-muted">{pkg.tagline}</p>
-            <p className="mt-5 font-display text-3xl font-bold text-clay-600">{pkg.priceFrom}</p>
-
-            <ul className="mt-6 space-y-3">
-              {pkg.features.map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm text-ink">
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="mt-0.5 h-5 w-5 shrink-0 text-clay-500"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.8}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m5 10 3.5 3.5L15 6" />
-                  </svg>
-                  {feature}
-                </li>
+      <div className="grid border-l border-t border-line lg:grid-cols-3">
+        {objectScenarios.map((scenario) => (
+          <article key={scenario.id} className="flex min-h-full flex-col border-b border-r border-line bg-white p-6 sm:p-8">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Только работы</p>
+            <h3 className="mt-6 font-display text-3xl font-normal tracking-[-0.025em] text-ink">{scenario.name}</h3>
+            <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-cobalt">{scenario.priceFrom}</p>
+            <p className="mt-5 min-h-12 text-sm leading-relaxed text-muted">{scenario.summary}</p>
+            <ul className="mt-8 flex-1 border-t border-line">
+              {scenario.includes.map((item) => (
+                <li key={item} className="border-b border-line py-3 text-sm text-ink">{item}</li>
               ))}
             </ul>
-
-            <ButtonLink
-              href="#contacts"
-              variant={pkg.highlighted ? "primary" : "outline"}
-              size="lg"
-              className="mt-8 w-full"
-            >
-              Выбрать пакет
-            </ButtonLink>
-          </div>
+            <p className="mt-5 text-xs leading-relaxed text-muted"><strong className="font-semibold text-ink">Не входит:</strong> {scenario.excludes}</p>
+          </article>
         ))}
+      </div>
+      <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-line pt-6 sm:flex-row sm:items-center">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted">Сметчик уточнит площадь и состояние объекта, затем покажет предварительный диапазон и список групп работ.</p>
+        <EstimatorButton>Оценить похожий объект</EstimatorButton>
       </div>
     </Section>
   );

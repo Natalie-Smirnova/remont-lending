@@ -1,31 +1,18 @@
+import { Plus } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { faq } from "@/lib/content";
 
 export function Faq() {
   return (
-    <Section
-      id="faq"
-      eyebrow="Вопросы и ответы"
-      title="Частые вопросы"
-    >
-      <div className="mx-auto max-w-3xl divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">
+    <Section id="faq" eyebrow="Вопросы" title="До начала работ">
+      <div className="border-t border-line">
         {faq.map((item) => (
-          <details key={item.question} className="group px-6">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display font-semibold text-ink marker:content-none">
+          <details key={item.question} className="group border-b border-line">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-5 text-base font-medium text-ink marker:content-none sm:text-lg">
               {item.question}
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5 shrink-0 text-clay-500 transition-transform group-open:rotate-45"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              <Plus className="h-5 w-5 shrink-0 text-cobalt transition-transform group-open:rotate-45" aria-hidden="true" />
             </summary>
-            <p className="pb-5 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+            <p className="max-w-3xl pb-6 text-sm leading-relaxed text-muted sm:text-base">{item.answer}</p>
           </details>
         ))}
       </div>
