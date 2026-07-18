@@ -33,7 +33,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <EstimatorButton size="md" className="hidden sm:inline-flex">Сметчик</EstimatorButton>
+          <div className="hidden sm:block">
+            <EstimatorButton size="md">Сметчик</EstimatorButton>
+          </div>
           <button
             type="button"
             aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}

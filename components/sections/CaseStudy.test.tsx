@@ -23,6 +23,9 @@ describe("editorial case sections", () => {
     expect(screen.getByRole("heading", { name: "Новостройка в бетоне" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Вторичка с демонтажем" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Обследование" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "У каждого этапа есть результат" })).toHaveClass(
+      "text-white",
+    );
     expect(container.textContent).not.toMatch(/\b0[1-5]\b/);
   });
 });

@@ -9,7 +9,10 @@ export function Hero() {
       <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(420px,0.78fr)_minmax(600px,1.22fr)]">
         <div className="flex flex-col justify-between px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-14 xl:px-14 xl:py-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-cobalt">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
+              Демо-кейс · UX/UI + разработка + AI
+            </p>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.17em] text-cobalt">
               Ремонт квартир в Москве
             </p>
             <h1

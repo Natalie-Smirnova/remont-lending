@@ -9,6 +9,7 @@ describe("Hero", () => {
     expect(
       screen.getByRole("heading", { name: "Из бетона — в готовый интерьер", level: 1 }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Демо-кейс · UX/UI + разработка + AI")).toBeInTheDocument();
     expect(screen.getByText("72 м²")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Получить предварительный диапазон" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Посмотреть кейс 72 м²" })).toHaveAttribute(

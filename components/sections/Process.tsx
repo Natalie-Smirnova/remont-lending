@@ -9,6 +9,7 @@ export function Process() {
       title="У каждого этапа есть результат"
       subtitle="Клиент принимает не обещание «всё идёт по плану», а конкретную работу и документ."
       className="bg-ink text-white"
+      theme="dark"
     >
       <div className="border-t border-white/25">
         {workflow.map((step) => (
