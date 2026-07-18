@@ -21,24 +21,24 @@ export function Section({
   centered = false,
 }: SectionProps) {
   return (
-    <section id={id} className={`py-16 sm:py-24 ${className}`}>
-      <div className="mx-auto max-w-6xl px-6">
+    <section id={id} className={`scroll-mt-20 border-t border-line py-16 sm:py-24 ${className}`}>
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         {(eyebrow || title || subtitle) && (
           <div className={`max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
             {eyebrow && (
-              <p className="mb-3 text-sm font-medium uppercase tracking-wider text-clay-600">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt">
                 {eyebrow}
               </p>
             )}
             {title && (
-              <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+              <h2 className="font-display text-4xl font-normal leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl lg:text-6xl">
                 {title}
               </h2>
             )}
-            {subtitle && <p className="mt-4 text-lg text-ink-muted">{subtitle}</p>}
+            {subtitle && <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
           </div>
         )}
-        <div className={eyebrow || title || subtitle ? "mt-12" : ""}>{children}</div>
+        <div className={eyebrow || title || subtitle ? "mt-12 sm:mt-16" : ""}>{children}</div>
       </div>
     </section>
   );

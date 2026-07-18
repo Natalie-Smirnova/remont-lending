@@ -1,32 +1,18 @@
 @import "tailwindcss";
 
-/* ── Дизайн-токены: тёплая нейтральная база + акцент терракота/глина ── */
 @theme {
-  /* Нейтрали (песок) */
-  --color-sand-50: #faf7f2;
-  --color-sand-100: #f4efe7;
-  --color-sand-200: #eae2d6;
-  --color-sand-300: #d9cebd;
-
-  /* Акцент (глина/терракота) */
-  --color-clay-50: #fbeee7;
-  --color-clay-100: #f6ddcf;
-  --color-clay-400: #cf7551;
-  --color-clay-500: #b85c38;
-  --color-clay-600: #9c4a2a;
-  --color-clay-700: #7d3a21;
-
-  /* Текст */
-  --color-ink: #2a2320;
-  --color-ink-muted: #6b615a;
-
-  /* Шрифты (переменные подключаются в layout через next/font) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-
-  /* Скругления и тени */
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.75rem;
+  --color-paper: #f7f7f3;
+  --color-surface: #ffffff;
+  --color-ink: #141414;
+  --color-muted: #676a66;
+  --color-line: #cfd1cc;
+  --color-cobalt: #1454d8;
+  --color-cobalt-dark: #0d3fa8;
+  --color-status: #cbea3a;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
 }
 
 @layer base {
@@ -35,26 +21,39 @@
   }
 
   body {
-    background-color: var(--color-sand-50);
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
+  button,
+  a,
+  summary,
+  input,
+  textarea,
+  select {
+    outline-color: var(--color-cobalt);
+  }
+
   ::selection {
-    background-color: var(--color-clay-100);
-    color: var(--color-clay-700);
+    background: var(--color-status);
+    color: var(--color-ink);
   }
 }
 
-/* Тонкая утилита: аккуратное появление секций */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

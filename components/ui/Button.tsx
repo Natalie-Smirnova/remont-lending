@@ -5,16 +5,16 @@ type Variant = "primary" | "outline";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-400 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50 disabled:opacity-60 disabled:pointer-events-none";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] border font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-clay-500 text-white hover:bg-clay-600",
-  outline: "border border-sand-300 text-ink hover:border-clay-400 hover:text-clay-600",
+  primary: "border-cobalt bg-cobalt text-white hover:border-cobalt-dark hover:bg-cobalt-dark",
+  outline: "border-line bg-transparent text-ink hover:border-ink hover:bg-white",
 };
 
 const sizes: Record<Size, string> = {
   md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
+  lg: "px-7 py-3.5 text-[15px]",
 };
 
 type BaseProps = {

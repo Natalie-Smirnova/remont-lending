@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plex = IBM_Plex_Sans({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
+  variable: "--font-plex",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const manrope = Manrope({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-manrope",
+  variable: "--font-source-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "РемонтДом — ремонт квартир под ключ в срок и по смете",
+  title: "РемонтДом — демонстрационный сайт ремонта с AI-сметчиком",
   description:
-    "Демонстрационный проект: лендинг компании по ремонту квартир под ключ с AI-ассистентом. Компания и данные вымышлены.",
+    "Портфолио-кейс Натальи Смирновой: UX/UI, frontend-разработка и AI-сметчик для вымышленной компании по ремонту.",
 };
 
 export default function RootLayout({
@@ -26,13 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${manrope.variable}`}>
-      <body>
-        <div className="bg-ink text-sand-100 text-center text-xs sm:text-sm py-2 px-4">
-          Демонстрационный проект. Компания и данные вымышлены.
-        </div>
-        {children}
-      </body>
+    <html lang="ru" className={`${plex.variable} ${sourceSerif.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
