@@ -6,7 +6,7 @@ export function ContactForm() {
     <Section id="contacts" className="bg-cobalt text-white [&_h2]:text-white">
       <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-status">Предварительная оценка</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-white/70">Предварительная оценка</p>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-normal leading-[0.96] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
             Сначала — диапазон и состав работ. Потом — замер и точная смета.
           </h2>

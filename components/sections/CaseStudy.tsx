@@ -6,7 +6,7 @@ export function CaseStudy() {
     <Section id="case" eyebrow="Кейс объекта" title="72 м². Один проект вместо галереи случайных интерьеров">
       <div className="grid border-y border-line lg:grid-cols-[0.9fr_1.1fr]">
         <div className="border-b border-line py-8 lg:border-b-0 lg:border-r lg:pr-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Задача</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-cobalt">Задача</p>
           <h3 className="mt-5 max-w-xl font-display text-3xl font-normal leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
             {caseStudy.title}
           </h3>
@@ -15,8 +15,8 @@ export function CaseStudy() {
           <dl className="mt-10 grid grid-cols-2 border-t border-line">
             {projectFacts.map((fact) => (
               <div key={fact.label} className="border-b border-line py-4 pr-5 odd:border-r even:pl-5">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">{fact.label}</dt>
-                <dd className="mt-2 text-sm font-medium text-ink">{fact.value}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted">{fact.label}</dt>
+                <dd className="mt-2 min-h-[2.5em] text-sm font-medium text-ink">{fact.value}</dd>
               </div>
             ))}
           </dl>

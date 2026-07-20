@@ -17,7 +17,7 @@ export function ProcessEvidence() {
             <p className="text-sm leading-relaxed text-ink">{item.result}</p>
             <ul className="grid gap-2 text-sm text-muted sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               {item.details.map((detail) => (
-                <li key={detail} className="border-l-2 border-status pl-3">{detail}</li>
+                <li key={detail} className="border-l-2 border-cobalt pl-3">{detail}</li>
               ))}
             </ul>
           </article>

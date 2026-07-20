@@ -14,7 +14,7 @@ export function Pricing() {
         {objectScenarios.map((scenario) => (
           <article key={scenario.id} className="flex min-h-full flex-col border-b border-r border-line bg-white p-6 sm:p-8">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Только работы</p>
-            <h3 className="mt-6 font-display text-3xl font-normal tracking-[-0.025em] text-ink">{scenario.name}</h3>
+            <h3 className="mt-6 flex min-h-[2.2em] items-start font-display text-3xl font-normal tracking-[-0.025em] text-ink">{scenario.name}</h3>
             <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-cobalt">{scenario.priceFrom}</p>
             <p className="mt-5 min-h-12 text-sm leading-relaxed text-muted">{scenario.summary}</p>
             <ul className="mt-8 flex-1 border-t border-line">

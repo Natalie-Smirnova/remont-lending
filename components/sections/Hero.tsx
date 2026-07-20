@@ -17,9 +17,9 @@ export function Hero() {
             </p>
             <h1
               aria-label="Из бетона — в готовый интерьер"
-              className="mt-7 max-w-[760px] font-display text-[clamp(3.4rem,6.4vw,7.7rem)] font-normal leading-[0.86] tracking-[-0.055em] text-ink"
+              className="mt-7 max-w-[760px] text-balance font-display text-[clamp(3.4rem,5.4vw,5.75rem)] font-normal leading-[0.86] tracking-[-0.055em] text-ink"
             >
-              Из бетона —<br />в готовый <span className="text-cobalt">интерьер</span>
+              Из{" "}бетона{" "}—<br />в готовый <span className="text-cobalt">интерьер</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
               Ремонт квартиры с поэтапной приёмкой, понятной сметой и одним
@@ -30,7 +30,7 @@ export function Hero() {
               объекта.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col items-start gap-3 sm:flex-row lg:flex-col">
               <EstimatorButton size="lg">Получить предварительный диапазон</EstimatorButton>
               <ButtonLink href="#case" size="lg" variant="outline">
                 Посмотреть кейс 72 м²
@@ -41,16 +41,16 @@ export function Hero() {
           <dl className="mt-14 grid grid-cols-2 border-t border-line sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {projectFacts.map((fact) => (
               <div key={fact.label} className="border-b border-line py-4 pr-4 sm:border-b-0 sm:border-r sm:pl-4 sm:first:pl-0 lg:border-b lg:border-r-0 lg:pl-0 xl:border-b-0 xl:border-r xl:pl-4 xl:first:pl-0">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.13em] text-muted">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted">
                   {fact.label}
                 </dt>
-                <dd className="mt-2 text-sm font-medium text-ink">{fact.value}</dd>
+                <dd className="mt-2 min-h-[2.5em] text-sm font-medium text-ink">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <figure className="relative min-h-[720px] border-l border-line bg-[#ddd] sm:min-h-[900px] lg:min-h-0">
+        <figure className="relative min-h-[480px] border-l border-line bg-[#ddd] sm:min-h-[900px] lg:min-h-0">
           <Image
             src="/images/hero-before-after.png"
             alt="Одна и та же комната до и после ремонта"
