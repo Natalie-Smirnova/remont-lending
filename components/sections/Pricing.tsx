@@ -13,7 +13,7 @@ export function Pricing() {
       <div className="grid border-l border-t border-line lg:grid-cols-3">
         {objectScenarios.map((scenario) => (
           <article key={scenario.id} className="flex min-h-full flex-col border-b border-r border-line bg-white p-6 sm:p-8">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Только работы</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cobalt">Только работы</p>
             <h3 className="mt-6 flex min-h-[2.2em] items-start font-display text-3xl font-normal tracking-[-0.025em] text-ink">{scenario.name}</h3>
             <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-cobalt">{scenario.priceFrom}</p>
             <p className="mt-5 min-h-12 text-sm leading-relaxed text-muted">{scenario.summary}</p>
@@ -28,7 +28,7 @@ export function Pricing() {
       </div>
       <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-line pt-6 sm:flex-row sm:items-center">
         <p className="max-w-2xl text-sm leading-relaxed text-muted">Сметчик уточнит площадь и состояние объекта, затем покажет предварительный диапазон и список групп работ.</p>
-        <EstimatorButton>Оценить похожий объект</EstimatorButton>
+        <EstimatorButton className="shrink-0">Оценить похожий объект</EstimatorButton>
       </div>
     </Section>
   );

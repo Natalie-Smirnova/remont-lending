@@ -12,7 +12,7 @@ export function Faq() {
               {item.question}
               <Plus className="h-5 w-5 shrink-0 text-cobalt transition-transform group-open:rotate-45" aria-hidden="true" />
             </summary>
-            <p className="max-w-3xl pb-6 text-sm leading-relaxed text-muted sm:text-base">{item.answer}</p>
+            <p className="max-w-[40rem] pb-6 text-base leading-relaxed text-muted">{item.answer}</p>
           </details>
         ))}
       </div>

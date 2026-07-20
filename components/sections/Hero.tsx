@@ -9,10 +9,10 @@ export function Hero() {
       <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(420px,0.78fr)_minmax(600px,1.22fr)]">
         <div className="flex flex-col justify-between px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-14 xl:px-14 xl:py-16">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
               Демо-кейс · UX/UI + разработка + AI
             </p>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.17em] text-cobalt">
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt">
               Ремонт квартир в Москве
             </p>
             <h1
@@ -41,7 +41,7 @@ export function Hero() {
           <dl className="mt-14 grid grid-cols-2 border-t border-line sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {projectFacts.map((fact) => (
               <div key={fact.label} className="border-b border-line py-4 pr-4 sm:border-b-0 sm:border-r sm:pl-4 sm:first:pl-0 lg:border-b lg:border-r-0 lg:pl-0 xl:border-b-0 xl:border-r xl:pl-4 xl:first:pl-0">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.13em] text-muted">
+                <dt className="min-h-[3em] text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                   {fact.label}
                 </dt>
                 <dd className="mt-2 min-h-[2.5em] text-sm font-medium text-ink">{fact.value}</dd>
@@ -59,7 +59,7 @@ export function Hero() {
             sizes="(max-width: 1024px) 100vw, 62vw"
             className="object-cover object-center"
           />
-          <figcaption className="absolute bottom-5 left-5 border border-white/30 bg-ink/80 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-white backdrop-blur-sm">
+          <figcaption className="absolute bottom-5 left-5 border border-white/30 bg-ink/80 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
             Один ракурс · два состояния
           </figcaption>
         </figure>

@@ -19,7 +19,7 @@ export function Header() {
       <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <a href="#top" className="flex items-baseline gap-3 focus-visible:outline-2">
           <span className="text-lg font-semibold tracking-[-0.03em] text-ink">РемонтДом</span>
-          <span className="hidden text-[9px] font-semibold uppercase tracking-[0.14em] text-muted xl:inline">
+          <span className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-muted xl:inline">
             Демо-кейс · UX/UI + разработка + AI
           </span>
         </a>
