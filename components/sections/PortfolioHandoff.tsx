@@ -12,18 +12,23 @@ export function PortfolioHandoff() {
   return (
     <section id="portfolio-demo" className="border-t border-white/15 bg-[#101113] text-white">
       <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+        {/*
+          min-w-0 обязателен: без него грид-колонка не сжимается меньше min-content,
+          а «Демонстрационный» в 36 px задавал ширину 347 px и рвал вёрстку на 320–360 px.
+          break-words — страховка на случай любого длинного слова в контенте.
+        */}
         <div className="grid gap-10 border-b border-white/20 pb-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-status">Portfolio demo</p>
-            <h2 className="mt-5 max-w-4xl font-display text-4xl font-normal leading-[0.96] tracking-[-0.035em] text-white sm:text-6xl xl:text-7xl">
+            <h2 className="mt-5 max-w-[18ch] hyphens-auto break-words font-display text-[clamp(1.5rem,6.4vw,2.5rem)] font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl xl:text-6xl">
               Демонстрационный сайт ремонта с AI-сметчиком
             </h2>
-            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-white/65 sm:text-base">
+            <p className="mt-6 max-w-[62ch] text-sm leading-relaxed text-white/75 sm:text-base">
               «РемонтДом» — вымышленный бренд. Проект создан для демонстрации UX/UI,
               frontend-разработки и AI-интеграции в реальном конверсионном сценарии.
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row lg:flex-col">
             <ButtonLink href={portfolioAuthor.telegram} target="_blank" rel="noreferrer" size="lg" className="w-full">
               Обсудить похожий сайт
             </ButtonLink>

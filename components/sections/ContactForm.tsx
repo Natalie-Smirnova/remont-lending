@@ -4,19 +4,38 @@ import { Section } from "@/components/ui/Section";
 export function ContactForm() {
   return (
     <Section id="contacts" className="bg-cobalt text-white [&_h2]:text-white">
-      <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">Предварительная оценка</p>
-          <h2 className="mt-5 max-w-4xl font-display text-4xl font-normal leading-[0.96] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+      {/*
+        Заголовок был 72 px с leading 0.96 — строки слипались и читались как одно пятно.
+        Здесь: умеренный кегль, leading > 1, ширина ограничена по символам (ch),
+        чтобы строка ломалась осмысленно, а не по случайной ширине колонки.
+      */}
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+        Предварительная оценка
+      </p>
+      {/* Линейка общая для обеих колонок — так они стартуют с одной высоты,
+          вместо «висящего» разделителя только в правой части. */}
+      <div className="mt-6 grid gap-10 border-t border-white/40 pt-8 lg:grid-cols-2 lg:items-start lg:gap-16">
+        <div className="min-w-0">
+          <h2 className="max-w-[24ch] font-display text-[clamp(1.875rem,3.2vw,2.875rem)] font-normal leading-[1.1] tracking-[-0.025em] text-white">
             Сначала — диапазон и состав работ. Потом — замер и точная смета.
           </h2>
         </div>
-        <div className="border-t border-white/30 pt-6">
-          <p className="text-sm leading-relaxed text-white/80">Ответьте на несколько вопросов об объекте. Сметчик покажет ориентир только за работы и объяснит, что может изменить расчёт.</p>
-          <EstimatorButton variant="outline" className="mt-6 border-white bg-white text-cobalt hover:border-white hover:bg-paper">
+
+        <div className="min-w-0">
+          <p className="max-w-[52ch] text-base leading-relaxed text-white">
+            Ответьте на несколько вопросов об объекте. Сметчик покажет ориентир только за
+            работы и объяснит, что может изменить расчёт.
+          </p>
+          <EstimatorButton
+            variant="outline"
+            size="lg"
+            className="mt-7 border-white bg-white text-cobalt hover:border-white hover:bg-paper"
+          >
             Открыть Сметчик
           </EstimatorButton>
-          <p className="mt-4 text-xs leading-relaxed text-white/85">Демонстрационный сценарий: заявка не отправляется реальной ремонтной компании.</p>
+          <p className="mt-5 max-w-[52ch] text-xs leading-relaxed text-white/90">
+            Демонстрационный сценарий: заявка не отправляется реальной ремонтной компании.
+          </p>
         </div>
       </div>
     </Section>

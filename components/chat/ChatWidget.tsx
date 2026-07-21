@@ -37,8 +37,19 @@ export function ChatWidget() {
   useEffect(() => {
     if (!open) return;
 
-    const previousOverflow = document.body.style.overflow;
+    // Блокируем скролл на обеих осях и на <html> тоже: overflow только на <body>
+    // пропагируется на viewport и в Safari не удерживает страницу от горизонтального сдвига,
+    // из-за которого fixed-диалог визуально уезжает за правый край экрана.
+    const root = document.documentElement;
+    const previous = {
+      bodyOverflow: document.body.style.overflow,
+      rootOverflow: root.style.overflow,
+      rootOverscroll: root.style.overscrollBehavior,
+    };
     document.body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
+    root.style.overscrollBehavior = "none";
+    if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
     closeRef.current?.focus();
 
     const handleEscape = (event: KeyboardEvent) => {
@@ -47,7 +58,9 @@ export function ChatWidget() {
     window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = previous.bodyOverflow;
+      root.style.overflow = previous.rootOverflow;
+      root.style.overscrollBehavior = previous.rootOverscroll;
       window.removeEventListener("keydown", handleEscape);
     };
   }, [open]);
@@ -115,10 +128,13 @@ export function ChatWidget() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="estimator-title"
-          className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:w-[420px] sm:border sm:border-line"
+          /* 100dvh вместо inset-0: на мобильном Safari inset-0 меряется по «большому»
+             вьюпорту (без адресной строки), из-за чего шапка или поле ввода оказываются
+             за пределами видимой области. */
+          className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] w-full max-w-full flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:max-h-[calc(100dvh-3rem)] sm:w-[420px] sm:border sm:border-line"
         >
-          <div className="flex items-start justify-between border-b border-cobalt-dark bg-cobalt px-5 py-4 text-white">
-            <div>
+          <div className="flex shrink-0 items-start justify-between border-b border-cobalt-dark bg-cobalt px-5 py-4 text-white">
+            <div className="min-w-0">
               <h2 id="estimator-title" className="text-lg font-semibold">Сметчик</h2>
               <p className="mt-1 text-xs text-white/75">Предварительный диапазон, не смета</p>
             </div>
@@ -133,7 +149,7 @@ export function ChatWidget() {
             </button>
           </div>
 
-          <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-paper p-4 sm:p-5">
+          <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden bg-paper p-4 sm:p-5">
             {messages.map((message, index) => (
               <ChatMessage key={`${message.role}-${index}`} message={message} />
             ))}
@@ -156,7 +172,8 @@ export function ChatWidget() {
             )}
           </div>
 
-          <div className="border-t border-line bg-white p-3 sm:p-4">
+          {/* pb с env(safe-area-inset-bottom) — чтобы поле ввода не пряталось под home indicator на iPhone. */}
+          <div className="shrink-0 border-t border-line bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4 sm:pb-4">
             <div className="flex items-end gap-2">
               <textarea
                 value={input}
@@ -165,7 +182,7 @@ export function ChatWidget() {
                 rows={1}
                 aria-label="Сообщение Сметчику"
                 placeholder="Например: новостройка, 72 м²…"
-                className="max-h-28 min-h-11 flex-1 resize-none border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20"
+                className="max-h-28 min-h-11 w-full min-w-0 flex-1 resize-none border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20"
               />
               <button
                 type="button"
