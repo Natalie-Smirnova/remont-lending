@@ -3,6 +3,18 @@ import { ButtonLink } from "@/components/ui/Button";
 import { EstimatorButton } from "@/components/ui/EstimatorButton";
 import { projectFacts } from "@/lib/content";
 
+/*
+  Рамки плашки фактов разложены по индексам, потому что сетка меняется четыре раза:
+  2 колонки (база) → 4 (sm) → 2 (lg) → 4 (xl). Вертикальная линейка нужна там, где
+  ячейка не последняя в своём ряду, горизонтальная — только между рядами в режиме 2×2.
+*/
+const FACT_CELL_BORDERS = [
+  "border-r border-line border-b sm:border-b-0 lg:border-b xl:border-b-0",
+  "border-b border-line sm:border-b-0 sm:border-r lg:border-b lg:border-r-0 xl:border-r xl:border-b-0",
+  "border-r border-line",
+  "",
+];
+
 export function Hero() {
   return (
     <section id="top" className="overflow-hidden border-b border-line bg-paper">
@@ -11,7 +23,7 @@ export function Hero() {
         иначе CTA и плашка фактов уезжают под сгиб на ноутбуках (~740–800 px высоты).
         Поэтому размер заголовка привязан и к ширине (vw), и к высоте (vh).
       */}
-      <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+      <div className="mx-auto grid max-w-[1600px] lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="flex min-w-0 flex-col justify-between px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-[clamp(1.25rem,2.5vh,2.75rem)] xl:px-14">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -47,14 +59,18 @@ export function Hero() {
           {/*
             Ячейки растягиваются гридом до общей высоты, mt-auto прижимает значение
             к низу — значения выравниваются по одной линии даже при подписи в две строки.
+
+            Колонок 4 только там, где ячейка шире самого длинного значения
+            («Новостройка» — 88 px). На lg текстовая колонка ~420 px, четыре ячейки по
+            ~100 px, и слово налезало на разделитель — поэтому на lg возвращаемся к 2×2.
           */}
-          <dl className="mt-[clamp(1.5rem,3.5vh,2.5rem)] grid grid-cols-2 border-t border-line sm:grid-cols-4">
+          <dl className="mt-[clamp(1.5rem,3.5vh,2.5rem)] grid grid-cols-2 border-t border-line sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
             {projectFacts.map((fact, index) => (
               <div
                 key={fact.label}
-                className={`flex min-w-0 flex-col py-4 pr-4 lg:py-[clamp(0.625rem,1.7vh,1rem)] ${index % 2 === 0 ? "border-r border-line" : ""} ${
-                  index < 2 ? "border-b border-line sm:border-b-0" : ""
-                } sm:border-r sm:pl-4 sm:first:pl-0 sm:last:border-r-0`}
+                /* xl:pr-2 — на 1280 px четыре ячейки самые узкие за все брейкпоинты,
+                   и 16 px правого отступа не оставляли места под «Новостройка» (88 px). */
+                className={`flex min-w-0 flex-col py-4 pr-4 even:pl-4 lg:py-[clamp(0.625rem,1.7vh,1rem)] ${FACT_CELL_BORDERS[index]} sm:pl-4 sm:first:pl-0 lg:pl-0 lg:even:pl-4 xl:pl-4 xl:pr-2 xl:first:pl-0`}
               >
                 <dt className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.14em] text-muted">
                   {fact.label}

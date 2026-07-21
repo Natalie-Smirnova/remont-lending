@@ -25,6 +25,7 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [lead, setLead] = useState<Lead | null>(null);
+  const [viewportBox, setViewportBox] = useState<{ height: string; top: string } | undefined>();
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -65,9 +66,36 @@ export function ChatWidget() {
     };
   }, [open]);
 
+  /*
+    Safari не уменьшает layout viewport под клавиатуру — уменьшается только visual viewport.
+    Поэтому на мобильном высоту и смещение диалога берём из VisualViewport API:
+    иначе диалог остаётся во всю высоту экрана и поле ввода прячется под клавиатурой.
+  */
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!open || !vv) return;
+
+    const sync = () => {
+      if (!window.matchMedia("(min-width: 640px)").matches) {
+        setViewportBox({ height: `${vv.height}px`, top: `${vv.offsetTop}px` });
+      } else {
+        setViewportBox(undefined);
+      }
+    };
+
+    sync();
+    vv.addEventListener("resize", sync);
+    vv.addEventListener("scroll", sync);
+    return () => {
+      vv.removeEventListener("resize", sync);
+      vv.removeEventListener("scroll", sync);
+      setViewportBox(undefined);
+    };
+  }, [open]);
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading, lead, open]);
+  }, [messages, loading, lead, open, viewportBox]);
 
   async function send(text: string) {
     const trimmed = text.trim();
@@ -131,6 +159,7 @@ export function ChatWidget() {
           /* 100dvh вместо inset-0: на мобильном Safari inset-0 меряется по «большому»
              вьюпорту (без адресной строки), из-за чего шапка или поле ввода оказываются
              за пределами видимой области. */
+          style={viewportBox}
           className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] w-full max-w-full flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:max-h-[calc(100dvh-3rem)] sm:w-[420px] sm:border sm:border-line"
         >
           <div className="flex shrink-0 items-start justify-between border-b border-cobalt-dark bg-cobalt px-5 py-4 text-white">
@@ -182,7 +211,10 @@ export function ChatWidget() {
                 rows={1}
                 aria-label="Сообщение Сметчику"
                 placeholder="Например: новостройка, 72 м²…"
-                className="max-h-28 min-h-11 w-full min-w-0 flex-1 resize-none border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20"
+                /* text-base (16px) на мобильном обязателен: при кегле < 16px iOS Safari
+                   принудительно зумит страницу на фокусе, и вся вёрстка «съезжает» —
+                   fixed-элементы позиционируются по layout viewport, а видно меньшую область. */
+                className="max-h-28 min-h-11 w-full min-w-0 flex-1 resize-none border border-line bg-white px-3 py-2.5 text-base text-ink outline-none placeholder:text-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 sm:text-sm"
               />
               <button
                 type="button"

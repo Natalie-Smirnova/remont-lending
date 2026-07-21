@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
@@ -36,6 +36,18 @@ export const metadata: Metadata = {
     title: "Из бетона — в готовый интерьер",
     description: "Демонстрационный сайт ремонта: UX/UI, разработка и AI-сметчик.",
   },
+};
+
+/*
+  interactive-widget=resizes-content — Chrome на Android при открытии экранной клавиатуры
+  уменьшает вьюпорт вместо того, чтобы наезжать поверх контента. Без этого fixed-диалог
+  Сметчика остаётся во всю высоту экрана, и поле ввода уезжает под клавиатуру.
+  В Safari то же самое решается через VisualViewport API — см. ChatWidget.
+*/
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({

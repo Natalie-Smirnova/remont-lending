@@ -20,7 +20,11 @@ export function PortfolioHandoff() {
         <div className="grid gap-10 border-b border-white/20 pb-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-status">Portfolio demo</p>
-            <h2 className="mt-5 max-w-[18ch] hyphens-auto break-words font-display text-[clamp(1.5rem,6.4vw,2.5rem)] font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl xl:text-6xl">
+            {/* max-w должен быть заведомо шире самого длинного слова: «Демонстрационный»
+                на 60 px занимает 579 px, поэтому 18ch (571 px) резал его переносом.
+                hyphens-auto здесь нельзя — он переносит, даже когда слово помещается.
+                break-words оставлен страховкой: срабатывает только при реальном переполнении. */}
+            <h2 className="mt-5 max-w-[21ch] break-words font-display text-[clamp(1.5rem,6.4vw,2.5rem)] font-normal leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl xl:text-6xl">
               Демонстрационный сайт ремонта с AI-сметчиком
             </h2>
             <p className="mt-6 max-w-[62ch] text-sm leading-relaxed text-white/75 sm:text-base">
