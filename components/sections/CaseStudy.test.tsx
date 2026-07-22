@@ -28,4 +28,16 @@ describe("editorial case sections", () => {
     );
     expect(container.textContent).not.toMatch(/\b0[1-5]\b/);
   });
+
+  // Баг: на мобиле плашка фактов — 2 колонки, но у правого столбца не было левого
+  // отступа, и «Срок сценария / 11 недель» прижимались вплотную к разделителю.
+  // Правый столбец — чётные элементы (:nth-child(even)); им нужен pl, симметричный pr.
+  it("gives the right-hand fact column a left inset in the two-column layout", () => {
+    const { container } = render(<CaseStudy />);
+    const facts = container.querySelector("dl");
+    expect(facts).not.toBeNull();
+    for (const cell of Array.from(facts!.children)) {
+      expect(cell.className).toContain("even:pl-5");
+    }
+  });
 });

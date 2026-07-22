@@ -42,7 +42,10 @@ export function CaseStudy() {
         {projectFacts.map((fact, index) => (
           <div
             key={fact.label}
-            className={`flex min-w-0 flex-col py-5 pr-5 ${
+            /* even:pl-5 — на мобиле сетка 2 колонки, и у правого столбца (чётные ячейки)
+               без левого отступа «Срок сценария / 11 недель» прижимались к разделителю.
+               Отступ симметричен pr-5; на sm его перекрывает sm:pl-5/sm:first:pl-0. */
+            className={`flex min-w-0 flex-col py-5 pr-5 even:pl-5 ${
               index % 2 === 0 ? "border-r border-line" : ""
             } ${index < 2 ? "border-b border-line sm:border-b-0" : ""} sm:border-r sm:pl-5 sm:first:pl-0 sm:last:border-r-0`}
           >
