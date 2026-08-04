@@ -1,11 +1,19 @@
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
 import { SAVE_LEAD_TOOL, SYSTEM_PROMPT } from "@/lib/chat-prompt";
+import { isRateLimited } from "@/lib/rate-limit";
 import type { ChatMessage, Lead } from "@/lib/types";
 
 export const runtime = "nodejs";
 
 const MODEL = "gpt-4o-mini";
+
+// Защита от злоупотребления открытым эндпоинтом: платный ключ жечь нельзя.
+const MAX_HISTORY_MESSAGES = 20;
+const MAX_MESSAGE_LENGTH = 2000;
+
+const RATE_LIMIT_REPLY =
+  "Слишком много запросов. Подождите несколько минут и попробуйте снова.";
 
 // Дружелюбный фолбэк, когда LLM недоступна (нет ключа / ошибка API).
 const FALLBACK_REPLY =
@@ -14,6 +22,13 @@ const FALLBACK_REPLY =
 type ChatRequest = { messages: ChatMessage[] };
 
 export async function POST(request: Request) {
+  // Rate limiting по IP — до проверки ключа, чтобы лимит работал и на фолбэке.
+  // На Vercel реальный IP клиента лежит первым в x-forwarded-for.
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (isRateLimited(ip)) {
+    return NextResponse.json({ error: RATE_LIMIT_REPLY }, { status: 429 });
+  }
+
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     // Ключ не задан — не роняем UI, возвращаем понятное сообщение.
@@ -27,7 +42,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
   }
 
-  const history = Array.isArray(body.messages) ? body.messages : [];
+  // Историю длиннее лимита обрезаем с начала (свежие сообщения важнее),
+  // пропускаем только валидные роли — чужой system-промпт сюда не пролезет.
+  const history = (Array.isArray(body.messages) ? body.messages : [])
+    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-MAX_HISTORY_MESSAGES);
+
+  if (history.some((m) => m.content.length > MAX_MESSAGE_LENGTH)) {
+    return NextResponse.json(
+      { error: `Сообщение слишком длинное (максимум ${MAX_MESSAGE_LENGTH} символов).` },
+      { status: 400 },
+    );
+  }
+
   const openai = new OpenAI({ apiKey });
 
   const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [

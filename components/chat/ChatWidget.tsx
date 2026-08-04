@@ -72,7 +72,13 @@ export function ChatWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
-      const data: { reply?: string; lead?: Lead } = await res.json();
+      const data: { reply?: string; lead?: Lead; error?: string } = await res.json();
+
+      // Сервер отклонил запрос (429/400) с понятным текстом — показываем его.
+      if (!res.ok && data.error) {
+        setMessages((previous) => [...previous, { role: "assistant", content: data.error! }]);
+        return;
+      }
       if (!res.ok || !data.reply) throw new Error("Estimator request failed");
 
       setMessages((previous) => [...previous, { role: "assistant", content: data.reply! }]);
