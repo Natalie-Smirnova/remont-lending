@@ -20,7 +20,9 @@ export type EvidenceItem = {
 export type ObjectScenario = {
   id: string;
   name: string;
-  priceFrom: string;
+  // Вилка «от и до» за м², только работы. Одно число здесь показывать нельзя:
+  // страница обещает диапазон, и ассистент называет тот же диапазон.
+  priceRange: string;
   summary: string;
   includes: string[];
   excludes: string;

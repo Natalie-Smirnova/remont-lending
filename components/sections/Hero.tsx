@@ -13,7 +13,7 @@ export function Hero() {
               Демо-кейс · UX/UI + разработка + AI
             </p>
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt">
-              Ремонт квартир в Москве
+              Ремонт квартир в Минске и области
             </p>
             <h1
               aria-label="Из бетона — в готовый интерьер"
